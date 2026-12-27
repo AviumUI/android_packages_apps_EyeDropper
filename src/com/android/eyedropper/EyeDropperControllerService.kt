@@ -27,7 +27,9 @@ import android.view.KeyEvent
 import android.view.WindowManager
 import androidx.annotation.VisibleForTesting
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.MaterialExpressiveTheme
+import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.ui.geometry.Offset
@@ -287,6 +289,7 @@ class EyeDropperControllerService : Hilt_EyeDropperControllerService(),
     }
 
     // Await screenshot just-in-time for viewModel and View initialization
+    @OptIn(ExperimentalMaterial3ExpressiveApi::class)
     private fun setupViewResources(
         displayId: Int,
         onColorSelected: (Int) -> Unit,
@@ -338,7 +341,10 @@ class EyeDropperControllerService : Hilt_EyeDropperControllerService(),
                     } else {
                         dynamicLightColorScheme(context)
                     }
-                    MaterialTheme(colorScheme = colorScheme) {
+                    MaterialExpressiveTheme(
+                        colorScheme = colorScheme,
+                        motionScheme = MotionScheme.expressive(),
+                    ) {
                         TouchscreenReticle(
                             viewModel = displayComponent.touchscreenViewModel,
                             onDispatchKeyEvent = { event ->
